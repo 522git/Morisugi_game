@@ -1,0 +1,411 @@
+/* ===== 全体の色・文字・ボタン ===== */
+:root {
+  color-scheme: light;
+  --y: #ffc71f;
+  --r: #c8201a;
+  --k: #20140e;
+  --p: #fff8e6;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+body {
+  background: var(--y);
+  color: var(--k);
+  font:
+    500 16px/1.55 "Zen Kaku Gothic New",
+    "Hiragino Sans",
+    "Noto Sans JP",
+    sans-serif;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-text-size-adjust: 100%;
+  -webkit-user-select: none;
+  user-select: none;
+}
+h1,
+h2,
+.d {
+  font-family: "Dela Gothic One", "Hiragino Sans", sans-serif;
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0;
+}
+button {
+  font: inherit;
+  font-weight: 900;
+  font-size: 17px;
+  min-height: 48px;
+  border: 0;
+  border-radius: 10px;
+  padding: 0 22px;
+  background: var(--r);
+  color: #fff;
+  cursor: pointer;
+}
+button:focus-visible {
+  outline: 3px solid var(--k);
+  outline-offset: 3px;
+}
+[hidden] {
+  display: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ===== ゲーム画面（ヘッダー、注文の吹き出し、操作の案内） ===== */
+#app {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+#g {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: pointer;
+  -webkit-touch-callout: none;
+}
+header {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 52px;
+  background: var(--k);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 16px;
+}
+header .d {
+  font-size: 18px;
+  color: var(--y);
+  flex: 1;
+  white-space: nowrap;
+}
+header span {
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
+}
+#snd {
+  min-height: 44px;
+  background: none;
+  padding: 0 4px;
+  font-size: 14px;
+}
+#snd:focus-visible {
+  outline-color: var(--y);
+}
+#call {
+  position: absolute;
+  top: 62px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(440px, calc(100% - 24px));
+  background: var(--p);
+  border: 3px solid var(--k);
+  border-radius: 16px;
+  padding: 7px 12px 9px;
+  pointer-events: none;
+}
+#call::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -11px;
+  width: 16px;
+  height: 16px;
+  background: var(--p);
+  border: solid var(--k);
+  border-width: 0 3px 3px 0;
+  transform: translateX(-50%) rotate(45deg);
+}
+#who {
+  font-size: 13px;
+  font-weight: 700;
+  margin: 0 0 3px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+#who em {
+  font:
+    400 17px/1.3 "Dela Gothic One",
+    sans-serif;
+  background: var(--r);
+  color: #fff;
+  border-radius: 6px;
+  padding: 0 8px;
+  white-space: nowrap;
+}
+#who .s {
+  background: #2f6b8f;
+}
+#ord {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+#ord div {
+  text-align: center;
+  border-radius: 8px;
+  padding: 3px 0 5px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+#ord b {
+  display: block;
+  font:
+    400 clamp(13px, 3.9vw, 18px)/1.25 "Dela Gothic One",
+    sans-serif;
+  white-space: nowrap;
+}
+#ord .on {
+  background: var(--k);
+  color: #fff;
+}
+#ord .on b {
+  color: var(--y);
+}
+#ord .ok {
+  opacity: 0.42;
+}
+#tip {
+  position: absolute;
+  inset: auto 0 0;
+  height: 104px;
+  background: var(--k);
+  color: #fff;
+  text-align: center;
+  padding: 14px 16px;
+  pointer-events: none;
+}
+#tip .d {
+  font-size: 24px;
+  color: var(--y);
+}
+#tip p {
+  margin: 6px 0 0;
+  font-size: 15px;
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  #call {
+    left: 12px;
+    transform: none;
+    width: min(320px, 42%);
+  }
+  #call::after {
+    display: none;
+  }
+  #ord {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #ord b {
+    font-size: 16px;
+  }
+  #tip {
+    inset: auto auto 12px 12px;
+    width: min(320px, 42%);
+    height: auto;
+    border-radius: 14px;
+    padding: 10px 12px;
+  }
+  #tip .d {
+    font-size: 19px;
+  }
+  #tip p {
+    font-size: 13px;
+  }
+}
+
+/* ===== 開始・口コミ・終了のパネル ===== */
+.sheet {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: min(560px, 100%);
+  max-height: calc(100% - 60px);
+  overflow-y: auto;
+  background: var(--p);
+  border: 3px solid var(--k);
+  border-bottom: 0;
+  border-radius: 20px 20px 0 0;
+  padding: 18px 20px 20px;
+}
+.sheet button {
+  width: 100%;
+  margin-top: 14px;
+}
+#start h1 {
+  font-size: clamp(32px, 9vw, 46px);
+  color: var(--r);
+}
+#start p {
+  margin: 10px 0 0;
+}
+#how {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+#how b {
+  display: block;
+  white-space: nowrap;
+  font:
+    400 clamp(15px, 4.4vw, 19px)/1.4 "Dela Gothic One",
+    sans-serif;
+}
+#how div {
+  background: var(--y);
+  border-radius: 10px;
+  padding: 8px 4px;
+}
+.st {
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: 2px;
+  color: #d9cba8;
+}
+.st b {
+  color: var(--r);
+  font-weight: 400;
+}
+#rev .nm {
+  font-weight: 900;
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+#txt {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 10px 0 12px;
+}
+.row {
+  display: grid;
+  grid-template-columns: 5em minmax(0, 1fr) 7.5em;
+  gap: 10px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 7px;
+}
+.bar {
+  height: 14px;
+  background: #eadfc2;
+  border-radius: 7px;
+  position: relative;
+}
+.bar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 7px;
+  background: var(--y);
+}
+.bar u {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 4px;
+  margin-left: -2px;
+  background: var(--k);
+  border-radius: 2px;
+}
+.row em {
+  font-style: normal;
+  text-align: right;
+}
+.row .bad {
+  color: var(--r);
+}
+#end h2 {
+  font-size: 30px;
+}
+#end .big {
+  font:
+    400 60px/1 "Dela Gothic One",
+    sans-serif;
+  color: var(--r);
+  margin: 10px 0 4px;
+}
+#list {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+}
+#list li {
+  border-top: 2px solid #e6d9b6;
+  padding: 9px 0;
+  font-size: 15px;
+}
+#list .st {
+  font-size: 17px;
+  letter-spacing: 0;
+}
+#list strong {
+  margin-right: 8px;
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  .sheet {
+    padding: 10px 18px 12px;
+  }
+  .sheet button {
+    margin-top: 8px;
+    min-height: 44px;
+  }
+  #start h1 {
+    font-size: 28px;
+  }
+  #start p {
+    margin-top: 4px;
+    font-size: 15px;
+  }
+  #how {
+    margin-top: 8px;
+  }
+  #how div {
+    padding: 4px;
+  }
+  #txt {
+    margin: 4px 0 6px;
+    font-size: 15px;
+  }
+  .st {
+    font-size: 22px;
+  }
+  .row {
+    margin-top: 3px;
+  }
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+#cp,
+#fi {
+  background: var(--k);
+}

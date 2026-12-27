@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>盛りすぎラーメン屋</title>
+    <meta
+      name="description"
+      content="長押しだけで遊ぶ、二郎系ラーメンの盛り付けゲーム。客のコールに合わせ、ボールのもやしとキャベツをトングでつかみ、カラメ、アブラ、ニンニクも目分量で盛る。小と大で丼と適量が変わる。1杯ごとに量のずれに応じて星と口コミが変わる。黄色い壁と赤いカウンターのイラスト調。ramen topping one-button browser game."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="app">
+      <canvas
+        id="g"
+        tabindex="0"
+        role="button"
+        aria-label="長押しで具を盛る。スペースキーでも操作できます"
+      ></canvas>
+      <header>
+        <div class="d">麺処 盛山</div>
+        <span id="cnt"></span><span id="avg"></span><button id="snd">音あり</button>
+      </header>
+      <section id="call" hidden aria-live="polite">
+        <p id="who"></p>
+        <div id="ord"></div>
+      </section>
+      <div id="tip" hidden>
+        <div class="d" id="t1"></div>
+        <p id="t2"></p>
+      </div>
+      <section class="sheet" id="start">
+        <h1>盛りすぎラーメン屋</h1>
+        <p>
+          お客さんのコールどおりに、ヤサイ、カラメ、アブラ、ニンニクを盛ってください。目盛りはありません。頼れるのは自分の目だけです。大ラーメンは、同じマシでも量が増えます。
+        </p>
+        <div id="how">
+          <div><b>長押し</b>盛る</div>
+          <div><b>離す</b>止める</div>
+          <div><b>軽くタップ</b>抜き</div>
+        </div>
+        <button id="go">開店する</button>
+      </section>
+      <section class="sheet" id="rev" hidden aria-live="polite">
+        <p class="nm" id="nm"></p>
+        <div class="st" id="rs"></div>
+        <p id="txt"></p>
+        <div id="rows"></div>
+        <div class="two"><button id="fi">終わる</button><button id="nx">次もやる</button></div>
+      </section>
+      <section class="sheet" id="end" hidden>
+        <h2>ごちそうさまでした</h2>
+        <div class="big" id="fin"></div>
+        <div id="rank"></div>
+        <ul id="list"></ul>
+        <div class="two"><button id="cp">結果をコピー</button><button id="re">もう一度開店</button></div>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
